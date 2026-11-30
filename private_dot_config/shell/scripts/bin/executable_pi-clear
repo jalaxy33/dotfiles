@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#
+# pi-clear - clear caches in ~/.pi with the script from the pi config repo
+#
+set -euo pipefail
+
+target="$HOME/.pi/bin/pi-clear"
+if [[ ! -x $target ]]; then
+  echo "pi-clear: $target is missing or not executable; is the pi config repo at ~/.pi?" >&2
+  exit 1
+fi
+
+exec "$target" "$@"

@@ -17,7 +17,7 @@ $__SHELL_DIR/scripts/archbin/is_archlinux; and set -l __IS_ARCH true
 set -l __paths \
     # custom rust-related commands
     $HOME/.config/rust/scripts/bin \
-    # our own commands: clear_pi, rm_except, ...
+    # our own commands: pi-clear, rm_except, ...
     $__SHELL_DIR/scripts/bin \
     # user-installed commands
     $HOME/.local/bin \
