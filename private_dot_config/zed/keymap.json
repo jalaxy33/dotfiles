@@ -64,6 +64,12 @@
       "alt-shift-f": "editor::Format",
     },
   },
+  // toggle filetree（file explorer）
+  {
+    "bindings": {
+      "ctrl-e": "project_panel::Toggle"
+    }
+  },
   // Copy
   {
     "context": "Editor",
@@ -92,4 +98,5 @@
       "alt-c": "vim::HelixSubstituteNoYank",
     },
   },
+
 ]
