@@ -25,8 +25,11 @@ __paths=(
   # custom rust-related commands
   "$HOME/.config/rust/scripts/bin"
 
-  # our own commands: pi-clear, prepend_path, ...
+  # helpers shipped with this shell config
   "$__SHELL_DIR/scripts/bin"
+
+  # commands from the pi config repo at ~/.pi
+  "$HOME/.pi/bin"
 
   # user-installed commands
   "$HOME/.local/bin"

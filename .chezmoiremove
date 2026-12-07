@@ -4,3 +4,4 @@
 .config/zsh
 .local/bin/scripts
 .local/bin/archbin
+.config/shell/scripts/bin/pi-clear
