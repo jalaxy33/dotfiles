@@ -139,13 +139,14 @@
   // 各语言特定设置
   "languages": {
     "Python": {
-      "tab_size": 4
+      "tab_size": 4,
     },
     "Rust": {
-      "tab_size": 4
+      "tab_size": 4,
+      "language_servers": ["rust-glancer", "!rust-analyzer"],
     },
     "Zig": {
-      "tab_size": 4
+      "tab_size": 4,
     },
     "TypeScript": {
       "preferred_line_length": 90,
