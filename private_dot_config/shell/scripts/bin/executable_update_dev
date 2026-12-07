@@ -73,7 +73,7 @@ run_update bun update -g
 run_update pnpm self-update
 run_update pnpm update -g
 run_update pi update --all
-run_update npx skills update -g -y
+# run_update npx skills update -g -y
 run_update rustup update
 
 # only when the cargo-update helper is installed
