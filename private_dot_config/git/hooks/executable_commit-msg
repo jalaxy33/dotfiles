@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# commit-msg -- require subjects to read "<scope>: <verb> <what changed>".
+# commit-msg -- require subjects to read "<scope>: <verb> <what changed>", and
+# refuse a body: the reason belongs in a code comment, or the change is two topics.
 #
 # Repo machinery (chezmoi config) never rides along with a tool change: when
 # both are staged, the scope has to be chezmoi. README, .chezmoiignore and
@@ -16,13 +17,19 @@ case $subject in
 Merge\ * | Revert\ * | fixup!\ * | squash!\ * | amend!\ *) exit 0 ;;
 esac
 
+body=$(sed '1d' "$1" | grep -v '^#' | sed '/^[[:space:]]*$/d')
+if [ -n "$body" ]; then
+  echo "commit-msg: one subject line, no body" >&2
+  exit 1
+fi
+
 if [[ ! $subject =~ ^[a-z0-9-]+:\ [a-z]+\ .+ ]]; then
   echo "commit-msg: subject must read '<scope>: <verb> <what changed>', got '$subject'" >&2
   exit 1
 fi
 
-if (( ${#subject} > 60 )); then
-  echo "commit-msg: subject is ${#subject} characters, keep it at 60 or less" >&2
+if (( ${#subject} > 72 )); then
+  echo "commit-msg: subject is ${#subject} characters, keep it at 72 or less" >&2
   exit 1
 fi
 

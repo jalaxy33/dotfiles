@@ -1,5 +1,8 @@
 # ~/.config/git/config or ~/.gitconfig
 
+[core]
+	hooksPath = ~/.config/git/hooks
+
 [push]
 	autoSetupRemote = true
 [credential]
