@@ -7,15 +7,6 @@
 readonly __ENV_SH_LOADED=1
 
 #======================================
-# apps
-#======================================
-
-# manpage using $EDITOR, when it is a vim-like editor
-if [[ -n $EDITOR && ($EDITOR == *vim* || $EDITOR == *nv*) ]]; then
-  export MANPAGER="sh -c '$EDITOR +Man!'"
-fi
-
-#======================================
 # mirrors
 #======================================
 
@@ -30,3 +21,15 @@ eval "$(load_dotenv "$(dirname -- "${BASH_SOURCE[0]:-$0}")/../mirrors.env")"
 if [[ -f ~/.env ]]; then
   eval "$(load_dotenv)"
 fi
+
+#======================================
+# manpager
+#======================================
+
+# after .env, since it is where EDITOR is set
+# nvim defines :Man at startup; vim defines it only in the manpager plugin, and
+# needs --not-a-term and "-" because the page arrives on stdin
+case ${EDITOR:-} in
+  *nvim*) export MANPAGER="$EDITOR +Man!" ;;
+  *vim*)  export MANPAGER="$EDITOR +MANPAGER --not-a-term -" ;;
+esac
