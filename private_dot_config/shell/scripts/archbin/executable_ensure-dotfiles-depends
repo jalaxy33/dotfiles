@@ -62,6 +62,7 @@ pac_depends=(
   "bun"
   "jujutsu"
   "lazyjj"
+  "tmux"
   # yazi additional
   "yazi"
   "7zip"
