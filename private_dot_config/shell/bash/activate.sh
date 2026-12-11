@@ -35,6 +35,7 @@ activate_flyline() {
   # candidate paths, system first
   local __path
   __path=$(_find_first \
+    "/usr/lib/libflyline.so" \
     "/usr/lib/bash/libflyline.so" \
     "$__BREW_PREFIX/lib/bash/flyline") || return
 
