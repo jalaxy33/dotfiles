@@ -89,7 +89,7 @@ aur_depends=(
 
 # install from AUR with proxy needed
 aur_proxy_depends=(
-  "flyline"
+  "flyline-bin"
   "shorin-contrib-git"
 )
 
