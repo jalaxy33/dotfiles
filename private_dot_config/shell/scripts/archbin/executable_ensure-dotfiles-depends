@@ -63,6 +63,7 @@ pac_depends=(
   "jujutsu"
   "lazyjj"
   "tmux"
+  "zsh"
   # yazi additional
   "yazi"
   "7zip"
@@ -86,6 +87,7 @@ pac_depends=(
 # install from AUR
 aur_depends=(
   "traur-bin"
+  "zimfw"
 )
 
 # install from AUR with proxy needed
