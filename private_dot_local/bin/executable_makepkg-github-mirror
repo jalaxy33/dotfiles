@@ -6,7 +6,7 @@
 #
 
 # ghfast.top can be swapped for gh-proxy.com or ghproxy.net if it dies.
-mirror="https://ghfast.top/"
+mirror="https://v4.gh-proxy.org/"
 
 # $1 = output file (%o), $2 = URL (%u)
 out=$1; url=$2
