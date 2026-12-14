@@ -4,24 +4,38 @@
 #
 
 #
+# GitHub mirror
+#
+# The mirror URL lands in each module's origin, so only zimfw's own clone/fetch is
+# rewritten; ~/.gitconfig and pushes in other repos stay untouched.
+ZIMFW_GITHUB_MIRROR='https://v4.gh-proxy.org/https://github.com/'
+# Unlike zmodule, only owner/repo short names: bare names are expanded below.
+zmodule_mirror() {
+  [[ $1 == */* ]] || set -- "zimfw/$1" "${@:2}"
+  # The .git suffix has to match remote.origin.url exactly, or zimfw refuses to
+  # update the module because the URL "does not match".
+  zmodule "${ZIMFW_GITHUB_MIRROR}$1.git" "${@:2}"
+}
+
+#
 # Modules
 #
 
 # Sets sane Zsh built-in environment options.
-zmodule environment
+zmodule_mirror environment
 # Provides handy git aliases and functions.
-zmodule git
+zmodule_mirror git
 # Applies correct bindkeys for input events.
-zmodule input
+zmodule_mirror input
 # Sets a custom terminal title.
-zmodule termtitle
+zmodule_mirror termtitle
 # Utility aliases and functions. Adds colour to ls, grep and less.
-zmodule utility
+zmodule_mirror utility
 
 # Prompt enhancement
-zmodule prompt-pwd
-zmodule git-info
-zmodule duration-info
+zmodule_mirror prompt-pwd
+zmodule_mirror git-info
+zmodule_mirror duration-info
 
 
 # <-- Normally new modules should be added here. Check each module documentation
@@ -31,41 +45,39 @@ zmodule duration-info
 # Prompt
 #
 
-# Exposes how long the last command took to run to prompts.
-zmodule duration-info
-# Exposes git repository status information to prompts.
-zmodule git-info
-
 #
 # Theme
 #
-zmodule asciiship
+zmodule_mirror asciiship
 
 #
 # Completion
 #
 
 # Additional completion definitions for Zsh.
-zmodule zsh-users/zsh-completions --fpath src
+zmodule_mirror zsh-users/zsh-completions --fpath src
 # Enables and configures smart and extensive tab completion, must be sourced
 # after all modules that add completion definitions.
-zmodule completion
+zmodule_mirror completion
 
 #
 # Modules that must be initialized last
 #
 
 # Fish-like syntax highlighting for Zsh, must be sourced after completion.
-zmodule zdharma-continuum/fast-syntax-highlighting
+zmodule_mirror zdharma-continuum/fast-syntax-highlighting
 # Fish-like history search for Zsh, must be sourced after
 # zsh-users/zsh-syntax-highlighting.
-zmodule zsh-users/zsh-history-substring-search
+zmodule_mirror zsh-users/zsh-history-substring-search
 # Fish-like autosuggestions for Zsh. Add the following to your ~/.zshrc to boost
 # performance: ZSH_AUTOSUGGEST_MANUAL_REBIND=1
-zmodule zsh-users/zsh-autosuggestions
+zmodule_mirror zsh-users/zsh-autosuggestions
 
 # Add folder bookmark to fzf
-zmodule pabloariasal/zfm
+zmodule_mirror pabloariasal/zfm
 # fzf tab in shell
-zmodule Aloxaf/fzf-tab
+zmodule_mirror Aloxaf/fzf-tab
+
+# Kept out of the interactive shell; zimfw sources this file in-process.
+unfunction zmodule_mirror
 
