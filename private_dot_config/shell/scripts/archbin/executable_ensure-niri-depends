@@ -56,11 +56,11 @@ pac_depends=(
 
 # install from AUR
 aur_depends=(
-  "maple-mono-nf-cn"
 )
 
 # install from AUR with proxy needed
 aur_proxy_depends=(
+  "maple-mono-nf-cn"
 )
 
 # ==========================================
