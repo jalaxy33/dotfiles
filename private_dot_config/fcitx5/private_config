@@ -1,0 +1,10 @@
+[Hotkey]
+
+[Hotkey/TriggerKeys]
+0=Zenkaku_Hankaku
+1=Hangul
+
+[Hotkey/AltTriggerKeys]
+0=Shift_L
+1=Shift_R
+
