@@ -85,6 +85,7 @@ pac_depends=(
 
 # install from AUR
 aur_depends=(
+  "traur-bin"
 )
 
 # install from AUR with proxy needed
