@@ -42,6 +42,9 @@ if [[ $ZSH_PROMPT != zimfw ]] || ! source "$__SHELL_DIR/zsh/zimfw.zsh"; then
   command -v starship >/dev/null && eval "$(starship init zsh)"
 fi
 
+# asciiship prefixes the prompt with the shell nesting depth when SHLVL >= 2
+PS1=${PS1//'%(2L.%B%F{yellow}(%L)%f%b .)'/}
+
 #----------------------
 # other apps
 #----------------------
