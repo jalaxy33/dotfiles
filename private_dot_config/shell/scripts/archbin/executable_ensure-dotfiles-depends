@@ -44,6 +44,7 @@ pac_depends=(
   "wget"
   "paru"
   "fish"
+  "zsh"
   "starship"
   "zoxide"
   "fzf"
@@ -63,7 +64,6 @@ pac_depends=(
   "jujutsu"
   "lazyjj"
   "tmux"
-  "zsh"
   # yazi additional
   "yazi"
   "7zip"
