@@ -47,7 +47,7 @@ pac_depends=(
   "fish"
   "thunar"
   "imv"
-  "satty"
+  "mark-shot"
   "wl-clipboard"
   # GTK theme
   "adw-gtk-theme"
