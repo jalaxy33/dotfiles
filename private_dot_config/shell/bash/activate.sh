@@ -50,8 +50,8 @@ activate_flyline() {
 activate_bash_completion
 
 # fish-like interactive behavior
-# set NO_FLYLINE=1 to skip it
-[[ -n $NO_FLYLINE ]] || activate_flyline
+# set USE_FLYLINE=1 to use it
+[[ -z $USE_FLYLINE ]] || activate_flyline
 
 #======================================
 # clean
