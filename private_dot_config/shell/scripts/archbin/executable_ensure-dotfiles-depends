@@ -43,27 +43,20 @@ ensure-archlinuxcn
 pac_depends=(
   "wget"
   "paru"
-  "fish"
+  # shell
   "zsh"
+  "fish"
   "starship"
+  "bash-completion"
+  # must-use
   "zoxide"
   "fzf"
   "eza"
   "jq"
+  "yq"
   "ripgrep"
   "fd"
   "lazygit"
-  "fastfetch"
-  "rsync"
-  "helix"
-  "bat"
-  "bash-completion"
-  "nodejs"
-  "npm"
-  "bun"
-  "jujutsu"
-  "lazyjj"
-  "tmux"
   # yazi additional
   "yazi"
   "7zip"
@@ -74,6 +67,10 @@ pac_depends=(
   # neovim
   "neovim"
   "tree-sitter-cli"
+  # js/ts depends
+  "nodejs"
+  "npm"
+  "bun"
   # rust depends
   "mold"
   "clang"
@@ -82,6 +79,19 @@ pac_depends=(
   "lldb"
   "lld"
   "libc++"
+  # missing commands
+  "rsync"
+  "man-db"
+  "less"
+  # optional, but useful
+  "helix"
+  "tmux"
+  "visidata"
+  "grex"
+  "croc"
+  "btop"
+  "bat"
+  "fastfetch"
 )
 
 # install from AUR
