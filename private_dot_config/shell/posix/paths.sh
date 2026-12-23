@@ -20,29 +20,9 @@ __IS_ARCH=false
 # Set Paths
 # ==========================================
 
-# First entry wins; missing directories are skipped.
-__paths=(
-  # custom rust-related commands
-  "$HOME/.config/rust/scripts/bin"
-
-  # helpers shipped with this shell config
-  "$__SHELL_DIR/scripts/bin"
-
-  # commands from the pi config repo at ~/.pi
-  "$HOME/.pi/bin"
-
-  # user-installed commands
-  "$HOME/.local/bin"
-
-  # homebrew
-  "/home/linuxbrew/.linuxbrew/bin"
-)
-
-# archlinux only: is_archlinux, ensure-*
-[[ $__IS_ARCH == true ]] && __paths+=("$__SHELL_DIR/scripts/archbin")
-
+# shared with fish, so the lists cannot drift
 # scripts/bin is not on PATH yet, so use the full path here
-eval "$("$__SHELL_DIR/scripts/bin/prepend_path" "${__paths[@]}")"
+eval "$("$__SHELL_DIR/scripts/bin/load_paths" "$__SHELL_DIR/paths.list")"
 
 # ==========================================
 # Libraries
@@ -59,4 +39,4 @@ fi
 # clean
 # ==========================================
 
-unset __paths __IS_ARCH
+unset __IS_ARCH

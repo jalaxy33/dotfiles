@@ -14,23 +14,9 @@ $__SHELL_DIR/scripts/archbin/is_archlinux; and set -l __IS_ARCH true
 # Set Paths
 # ==========================================
 
-set -l __paths \
-    # custom rust-related commands
-    $HOME/.config/rust/scripts/bin \
-    # helpers shipped with this shell config
-    $__SHELL_DIR/scripts/bin \
-    # commands from the pi config repo at ~/.pi
-    $HOME/.pi/bin \
-    # user-installed commands
-    $HOME/.local/bin \
-    # homebrew
-    /home/linuxbrew/.linuxbrew/bin
-
-# archlinux only: is_archlinux, ensure-*
-test "$__IS_ARCH" = true; and set -a __paths $__SHELL_DIR/scripts/archbin
-
+# shared with posix, so the lists cannot drift
 # scripts/bin is not on PATH yet, so use the full path here
-$__SHELL_DIR/scripts/bin/prepend_path --shell fish $__paths | source
+$__SHELL_DIR/scripts/bin/load_paths --shell fish "$__SHELL_DIR/paths.list" | source
 
 # ==========================================
 # Libraries

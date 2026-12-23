@@ -1,0 +1,23 @@
+# paths.list -- directories added to PATH, shared by posix and fish
+#
+# Read with load_paths: one path per line, "#" starts a comment line.
+# $HOME and $__SHELL_DIR are expanded; "@arch " marks Arch-only entries.
+# Missing directories are skipped, and the first entry wins.
+
+# custom rust-related commands
+$HOME/.config/rust/scripts/bin
+
+# helpers shipped with this shell config
+$__SHELL_DIR/scripts/bin
+
+# commands from the pi config repo at ~/.pi
+$HOME/.pi/bin
+
+# user-installed commands
+$HOME/.local/bin
+
+# homebrew
+/home/linuxbrew/.linuxbrew/bin
+
+# archlinux only: is_archlinux, ensure-*
+@arch $__SHELL_DIR/scripts/archbin

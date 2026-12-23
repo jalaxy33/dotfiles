@@ -1,0 +1,169 @@
+#!/bin/sh
+#
+# load_paths - print shell code that puts directories from a list into PATH
+#
+# A child cannot change its parent's environment, so this prints code:
+#
+#   bash/zsh:  eval "$(load_paths FILE)"
+#   fish:      load_paths --shell fish FILE | source
+#
+# One path per line, "#" comment lines, optional "@arch " prefix for
+# Arch-only entries. $HOME and $__SHELL_DIR are expanded. Missing
+# directories are skipped, earlier entries win, and duplicates stay out.
+#
+set -eu
+
+PROG=load_paths
+
+# quoting helpers
+case $0 in
+  */*) __dir=${0%/*} ;;
+  *) __dir=. ;;
+esac
+. "$__dir/../lib/posix.sh"
+
+shell_target=posix
+file=
+
+# ==========================================
+# CLI args
+# ==========================================
+
+show_usage() {
+  cat >&2 <<EOF
+Usage: load_paths [options] [FILE]
+
+Print shell code that prepends the directories listed in FILE to PATH.
+FILE defaults to \$__SHELL_DIR/paths.list.
+
+Options:
+  --shell SHELL    Output syntax: posix (default) or fish
+                   posix also accepts bash, zsh, sh
+  -h, --help       Show this help
+
+Exit status:
+  0  loaded, or nothing to add
+  1  FILE missing, or invalid lines were rejected
+  2  bad usage
+
+Examples:
+  eval "\$(load_paths)"
+  load_paths --shell fish ~/.config/shell/paths.list | source
+EOF
+}
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    -h | --help)
+      show_usage
+      exit 0
+      ;;
+    --shell)
+      [ $# -ge 2 ] || {
+        echo "$PROG: --shell needs a value" >&2
+        exit 2
+      }
+      shell_target=$2
+      shift 2
+      ;;
+    --shell=*)
+      shell_target=${1#--shell=}
+      shift
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      echo "$PROG: unknown option: $1" >&2
+      exit 2
+      ;;
+    *)
+      [ -z "$file" ] || {
+        echo "$PROG: only one FILE can be given" >&2
+        exit 2
+      }
+      file=$1
+      shift
+      ;;
+  esac
+done
+
+[ $# -eq 0 ] || {
+  echo "$PROG: unexpected argument: $1" >&2
+  exit 2
+}
+
+set_shell_target "$shell_target"
+
+# ==========================================
+# File
+# ==========================================
+
+__SHELL_DIR=$(cd -- "$__dir/../.." && pwd -P)
+[ -n "$file" ] || file=$__SHELL_DIR/paths.list
+
+if [ ! -f "$file" ]; then
+  echo "$PROG: $file not found" >&2
+  exit 1
+fi
+
+# ==========================================
+# Parse
+# ==========================================
+
+bom=$(printf '\357\273\277')
+cr=$(printf '\r')
+is_arch=false
+"$__SHELL_DIR/scripts/archbin/is_archlinux" && is_arch=true
+
+has_error=0
+is_first=1
+
+# collect expanded paths in the positional parameters, preserving spaces
+set --
+
+while IFS= read -r line || [ -n "$line" ]; do
+  if [ "$is_first" = 1 ]; then
+    is_first=0
+    case $line in
+      "$bom"*) line=${line#"$bom"} ;;
+    esac
+  fi
+
+  line=${line%"$cr"}
+  line=${line#"${line%%[![:space:]]*}"}
+  line=${line%"${line##*[![:space:]]}"}
+
+  case $line in
+    '' | '#'*) continue ;;
+  esac
+
+  case $line in
+    @arch[[:space:]]*)
+      [ "$is_arch" = true ] || continue
+      line=${line#@arch}
+      line=${line#"${line%%[![:space:]]*}"}
+      ;;
+    @*)
+      echo "$PROG: skipping unknown directive: $line" >&2
+      has_error=1
+      continue
+      ;;
+  esac
+
+  case $line in
+    '$HOME' | '$HOME'/*) line=$HOME${line#\$HOME} ;;
+    '$__SHELL_DIR' | '$__SHELL_DIR'/*) line=$__SHELL_DIR${line#\$__SHELL_DIR} ;;
+  esac
+
+  set -- "$@" "$line"
+done <"$file"
+
+status=0
+if [ $# -gt 0 ]; then
+  "$__dir/prepend_path" --shell "$shell_target" -- "$@" || status=$?
+fi
+
+[ "$has_error" = 0 ] || exit 1
+exit "$status"
