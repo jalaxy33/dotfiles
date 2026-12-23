@@ -1,11 +1,11 @@
 # env.fish -- environment variables
 
 #======================================
-# mirrors
+# shared env
 #======================================
 
 # one file for both shells, so the lists cannot drift
-load_dotenv --shell fish (path resolve (status dirname)/..)/mirrors.env | source
+load_dotenv --shell fish (path resolve (status dirname)/..)/shared.env | source
 
 #======================================
 # .env

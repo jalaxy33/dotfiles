@@ -7,11 +7,11 @@
 readonly __ENV_SH_LOADED=1
 
 #======================================
-# mirrors
+# shared env
 #======================================
 
 # one file for both shells, so the lists cannot drift
-eval "$(load_dotenv "$(dirname -- "${BASH_SOURCE[0]:-$0}")/../mirrors.env")"
+eval "$(load_dotenv "$(dirname -- "${BASH_SOURCE[0]:-$0}")/../shared.env")"
 
 #======================================
 # .env
