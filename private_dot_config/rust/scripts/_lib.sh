@@ -164,7 +164,7 @@ resolve_toolchain() {
   local toolchain="${1-}"
 
   if is_blank "$toolchain"; then
-    if is_nightly_toolchain_available && confirm 'Use Nightly toolchain?'; then
+    if is_nightly_toolchain_available && confirm 'Use Nightly toolchain?' "n"; then
       echo "1"
     else
       echo "0"
