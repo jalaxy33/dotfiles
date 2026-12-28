@@ -107,6 +107,15 @@ codegen-backend = "llvm"
 #<<<
 
 #======================================
+# release profile
+#======================================
+
+# Sanitize absolute paths in binaries and libraries for privacy and
+# reproducible builds.
+[profile.release]
+trim-paths = "object"
+
+#======================================
 # lints
 #======================================
 
