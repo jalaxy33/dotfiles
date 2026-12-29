@@ -89,7 +89,7 @@ command -v lazyjj >/dev/null 2>&1 && alias lj="lazyjj"
 # alias functions
 # ==========================================
 
-ls() {
+function ls() {
   if command -v eza >/dev/null 2>&1; then
     # --icons=auto, not --icons: the bare form would eat a following path
     eza --icons=auto --git -a -g "$@"
